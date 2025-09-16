@@ -1,8 +1,5 @@
 #include <Arduino.h>
 
-// put function declarations here:
-int myFunction(int, int);
-
 // define variables for motor 1
 const int fmotor_1 = 8;
 const int bmotor_1 = 7;
@@ -18,36 +15,47 @@ const int enable_1 = 6;
 const int enable_2 = 11;
 
 
-int motorspeed_1 = 69;
-int motorspeed_2 = 150;
+int motorspeed_1 = 150;
+int motorspeed_2 = 100;
+
+void turn(int speed1, int speed2);
 
 
-void setup() {
-  // put your setup code here, to run once:
-  //int result = myFunction(2, 3);
+void setup(){
   pinMode(fmotor_1, OUTPUT);
   pinMode(bmotor_1, OUTPUT);
   pinMode(fmotor_2, OUTPUT);
   pinMode(bmotor_2, OUTPUT);
   pinMode(enable_1, OUTPUT);
   pinMode(enable_2, OUTPUT);
+
+  digitalWrite(fmotor_1, HIGH);
+  digitalWrite(fmotor_2, HIGH);
 }
 
-void loop() {
-  // put your main code here, to run repeatedly:
+
+void loop(){
   // Analog write
-  analogWrite(enable_1, motorspeed_1);
-  analogWrite(enable_2, motorspeed_2);
+  // analogWrite(enable_1, motorspeed_1);
+  // analogWrite(enable_2, motorspeed_2);
 
 
   // digital write
-  digitalWrite(fmotor_1, HIGH);
-  digitalWrite(fmotor_2, HIGH);
+  // digitalWrite(fmotor_1, HIGH);
+  // digitalWrite(fmotor_2, HIGH);
 
+  //delay(1000);
 
+  turn(80, 150);
+   
+  delay(3000);
+
+  turn(150, 80);
+
+  delay(3000);
 }
 
-// put function definitions here:
-int myFunction(int x, int y) {
-  return x + y;
+void turn(int speed1, int speed2){
+  analogWrite(enable_1, speed1);
+  analogWrite(enable_2, speed2);
 }
