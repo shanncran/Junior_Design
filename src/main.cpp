@@ -35,26 +35,12 @@ void setup(){
 
 
 void loop(){
-  // Analog write
-  // analogWrite(enable_1, motorspeed_1);
-  // analogWrite(enable_2, motorspeed_2);
-
-
-  // digital write
-  // digitalWrite(fmotor_1, HIGH);
-  // digitalWrite(fmotor_2, HIGH);
-
-  //delay(1000);
-
+  printf("here\n");
   drive(250);
-
-  // turn(200, 200);
-   
-  // delay(3000);
-
-  // turn(150, 150);
-
-  // delay(3000);
+  delay(3000);
+  printf("turn\n");
+  turn(100, 300);
+  delay(6000);
 }
 
 void drive(int speed) {
