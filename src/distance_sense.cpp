@@ -1,8 +1,9 @@
 #include <Arduino.h>
 int intensity_in = A5;
 int infrared = 2;
-
 int numSamples = 20;
+
+// this is the most sensitive for white surfaces -> which the walls of the new box will be
 
 // 16 bits for every int 
 // a possible isse is that analog read once is not enough to get a conclusive answer. instead i will average a few seconds fo reading
