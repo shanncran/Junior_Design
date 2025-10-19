@@ -1,5 +1,9 @@
 #include <motor.h>
 
+int motorspeed_L = 150;
+int motorspeed_R = 100;
+int speed_ratio = 1;
+
 void drive(int speed) {
   int speedL, speedR; //converts speed to speed1 & speed2 with ratio
   speedL = speed * speed_ratio;

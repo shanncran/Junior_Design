@@ -14,10 +14,9 @@ const int bmotor_R = 12;
 const int enable_L = 6;
 const int enable_R = 11;
 
-int motorspeed_L = 150;
-int motorspeed_R = 100;
-
-int speed_ratio = 1;
+extern int motorspeed_L;
+extern int motorspeed_R;
+extern int speed_ratio;
 
 void turn(int speedL, int speedR);
 void drive(int speed);
