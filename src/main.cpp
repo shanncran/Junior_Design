@@ -1,56 +1,21 @@
-#include <Arduino.h>
+#include <motor.h>
+#include <sensor.h>
+#include <distance.h>
+#include <color.h>
 
-// define variables for motor 1 (left)
-const int fmotor_L = 8;
-const int bmotor_L = 7;
-
-// define variables for motor 2 (right)
-const int fmotor_R = 13;
-const int bmotor_R = 12;
-
-// define PWM pin for H-Bridge enables
-const int enable_L = 6;
-const int enable_R = 11;
-
-int motorspeed_L = 150;
-int motorspeed_R = 100;
-
-int speed_ratio = 1;
-
-//function declarations
-void turn(int speedL, int speedR);
-void drive(int speed);
-
-void setup(){
-  pinMode(fmotor_L, OUTPUT);
-  pinMode(bmotor_L, OUTPUT);
-  pinMode(fmotor_R, OUTPUT);
-  pinMode(bmotor_R, OUTPUT);
-  pinMode(enable_L, OUTPUT);
-  pinMode(enable_R, OUTPUT);
-
-  digitalWrite(fmotor_L, HIGH);
-  digitalWrite(fmotor_R, HIGH);
+void setup() {
+  motor_init();      // [`motor_init`](src/motor.cpp)
+  sensor_init();     // [`sensor_init`](src/sensor.cpp)
 }
-
 
 void loop(){
-  printf("here\n");
-  drive(250);
-  delay(3000);
-  printf("turn\n");
-  turn(100, 300);
-  delay(6000);
+  color_loop();
+  // printf("here\n");
+  // drive(250);
+  // delay(3000);
+  // printf("turn\n");
+  // turn(100, 300);
+  // delay(6000);
 }
 
-void drive(int speed) {
-  int speedL, speedR; //converts speed to speed1 & speed2 with ratio
-  speedL = speed * speed_ratio;
-  analogWrite(enable_L, speedL);
-  analogWrite(enable_R, speed);
-}
 
-void turn(int speedL, int speedR){
-  analogWrite(enable_L, speedL);
-  analogWrite(enable_R, speedR);
-}
