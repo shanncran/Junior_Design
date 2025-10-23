@@ -1,58 +1,30 @@
-// #include <Arduino.h>
-// // int intensity_in = A5;
-// // int yellow_on = 2;
-// // int red_on = 3;
-// // int blue_on = 4;
+#include <color.h>
+#include <sensor.h>
 
-// // int numSamples = 20;
-// int read_avg();
+void color_loop() {
+  digitalWrite(yellow_on, LOW);
+  digitalWrite(red_on, LOW);
+  digitalWrite(blue_on, LOW);
+  delay(2000);
+  int ambient = read_avg(color_intensity_in);
 
-// // int read_avg(){
+  // yellow
+  digitalWrite(yellow_on, HIGH);
+  delay(2000);
+  int y = read_avg(color_intensity_in);
+  digitalWrite(yellow_on, LOW);
 
-// //   long sum = 0;
-// //     for (int i = 0; i < numSamples; i++) {
-// //       sum += analogRead(intensity_in);
-// //       delay(2); // small delay between reads
-// //     }
-// //   return sum / numSamples;
-// // }
+  // yed
+  digitalWrite(red_on, HIGH);
+  delay(2000);
+  int r = read_avg(color_intensity_in);
+  digitalWrite(red_on, LOW);
 
-// // void setup() {
-// //   Serial.begin(9600);
-// //   Serial.println("Serial Monitor Ready!");
-// //   pinMode(yellow_on, OUTPUT);
-// //   pinMode(red_on, OUTPUT);
-// //   pinMode(blue_on, OUTPUT);
-// //   // analogReference(INTERNAL);
-// //   delay(2000);
-// // }
-
-
-// void colorLoop() {
-  
-//   digitalWrite(yellow_on, LOW);
-//   digitalWrite(red_on, LOW);
-//   digitalWrite(blue_on, LOW);
-//   delay(2000);
-//   int ambient = read_avg();
-
-//   // yellow
-//   digitalWrite(yellow_on, HIGH);
-//   delay(2000);
-//   int y = read_avg();
-//   digitalWrite(yellow_on, LOW);
-
-//   // yed
-//   digitalWrite(red_on, HIGH);
-//   delay(2000);
-//   int r = read_avg();
-//   digitalWrite(red_on, LOW);
-
-//   // // blue
-//   digitalWrite(blue_on, HIGH);
-//   delay(2000);
-//   int b = read_avg();
-//   digitalWrite(blue_on, LOW);
+  // // blue
+  digitalWrite(blue_on, HIGH);
+  delay(2000);
+  int b = read_avg(color_intensity_in);
+  digitalWrite(blue_on, LOW);
 
 //   // normaliae
 //   float sum = r + y + b + 1e-6; // avoid /0
