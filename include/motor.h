@@ -18,6 +18,8 @@ extern int motorspeed_L;
 extern int motorspeed_R;
 extern int speed_ratio;
 
+extern bool forwards;
+
 void turn(int speedL, int speedR);
 void drive(int speed);
 void motor_init();
