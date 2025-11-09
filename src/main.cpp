@@ -4,7 +4,7 @@
 #include <color.h>
 
 void setup() {
-  motor_init();      // [`motor_init`](src/motor.cpp)
+  // motor_init();      // [`motor_init`](src/motor.cpp)
   sensor_init();     // [`sensor_init`](src/sensor.cpp)
 }
 

@@ -23,4 +23,5 @@ int sensor_init(){
   pinMode(red_on, OUTPUT);
   pinMode(blue_on, OUTPUT);
   delay(2000);
+  // file = file.open("sensor_data.csv", "w");
 }
