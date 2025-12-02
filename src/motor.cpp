@@ -13,43 +13,47 @@ void motor_init(){
   pinMode(bmotor_R, OUTPUT);
   pinMode(enable_L, OUTPUT);
   pinMode(enable_R, OUTPUT);
-  digitalWrite(fmotor_L, HIGH);
-  digitalWrite(fmotor_R, HIGH);
+  digitalWrite(fmotor_L, LOW);
+  digitalWrite(bmotor_L, LOW);
+  digitalWrite(fmotor_R, LOW);
+  digitalWrite(bmotor_R, LOW);
+  analogWrite(enable_L, 0);
+  analogWrite(enable_R, 0);
 }
 
 // HELPER functions for wheel control
 void leftWheelForward() { 
-    digitalWrite(fmotor_L, HIGH);
-    digitalWrite(bmotor_L, LOW);
-}
-
-void leftWheelBackward() { 
     digitalWrite(fmotor_L, LOW);
     digitalWrite(bmotor_L, HIGH);
 }
 
+void leftWheelBackward() { 
+    digitalWrite(fmotor_L, HIGH);
+    digitalWrite(bmotor_L, LOW);
+}
+
 void rightWheelForward() { 
-    digitalWrite(fmotor_R, HIGH);
-    digitalWrite(bmotor_R, LOW);
+    digitalWrite(fmotor_R, LOW);
+    digitalWrite(bmotor_R, HIGH);
 }
 
 void rightWheelBackward() { 
-    digitalWrite(fmotor_R, LOW);
-    digitalWrite(bmotor_R, HIGH);
+    digitalWrite(fmotor_R, HIGH);
+    digitalWrite(bmotor_R, LOW);
 }
 
 // instead of having just turn where u have to specify both speeds, make turnLeft and turnRight functions
 void turnLeft(int speed) {
     leftWheelBackward();
-    rightWheelForward();
     analogWrite(enable_L, speed);
+    rightWheelForward();
     analogWrite(enable_R, speed);
 }
 
 void turnRight(int speed) {
     leftWheelForward();
-    rightWheelBackward();
     analogWrite(enable_L, speed);
+    rightWheelBackward();
     analogWrite(enable_R, speed);
 }
 
