@@ -3,21 +3,28 @@
 #include <distance.h>
 #include <color.h>
 
+unsigned long previousMillis = 0;
+const long interval = 1000; 
+int motor = 0;
+
 void setup() {
   motor_init();      // [`motor_init`](src/motor.cpp)
   // sensor_init();     // [`sensor_init`](src/sensor.cpp)
 }
 
 void loop(){
-  // color_loop();
-  printf("here\n");
-  turnLeft(150);
-  delay(300);  //
-  stopMotors();
-  while (1); //
-  // printf("turn\n");
-  // turn(100, 300);
-  // delay(6000);
+  unsigned long currentMillis = millis();
+
+  if (currentMillis - previousMillis >= interval) {
+    previousMillis = currentMillis;
+    if (motor == 0){
+      motor = 1;
+      driveForward(150);
+    } else {
+      motor = 0;
+      stopMotors();
+    }
+  }
 }
 
 

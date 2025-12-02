@@ -58,6 +58,10 @@ void turnRight(int speed) {
 }
 
 void stopMotors() {
+    digitalWrite(fmotor_L, LOW);
+    digitalWrite(bmotor_L, LOW);
+    digitalWrite(fmotor_R, LOW);
+    digitalWrite(bmotor_R, LOW);
     analogWrite(enable_L, 0);
     analogWrite(enable_R, 0);
 }
@@ -77,15 +81,15 @@ void turnRight90() {
 
 void driveForward(int speed) {
     leftWheelForward();
-    rightWheelForward();
     analogWrite(enable_L, speed);
+    rightWheelForward();
     analogWrite(enable_R, speed);
 }
 
 void driveBackward(int speed) {
     leftWheelBackward();
-    rightWheelBackward();
     analogWrite(enable_L, speed);
+    rightWheelBackward();
     analogWrite(enable_R, speed);
 }
 
