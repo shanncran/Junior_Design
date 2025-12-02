@@ -11,8 +11,10 @@ void setup() {
 void loop(){
   // color_loop();
   printf("here\n");
-  drive(500);
-  delay(3000);
+  turnLeft(150);
+  delay(300);  //
+  stopMotors();
+  while (1); //
   // printf("turn\n");
   // turn(100, 300);
   // delay(6000);

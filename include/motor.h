@@ -19,7 +19,15 @@ extern int motorspeed_R;
 extern int speed_ratio;
 
 // extern bool forwards;
-void turn(int speedL, int speedR);
+void leftWheelForward();
+void leftWheelBackward();
+void rightWheelForward();
+void rightWheelBackward();
+void turnLeft(int speed);
+void turnRight(int speed);
+void stopMotors();
+void turnLeft90();
+void turnRight90();
 void drive(int speed);
 void motor_init();
 #endif
