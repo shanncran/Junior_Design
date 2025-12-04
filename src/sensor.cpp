@@ -19,7 +19,7 @@ int sensor_init(){
   pinMode(infrared, OUTPUT); // turn on inraredled
 
   // tuen on all the colors
-  pinMode(yellow_on, OUTPUT);
+  pinMode(green_on, OUTPUT);
   pinMode(red_on, OUTPUT);
   pinMode(blue_on, OUTPUT);
   delay(2000);

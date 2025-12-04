@@ -1,42 +1,68 @@
 #include <color.h>
 #include <sensor.h>
 
+// calibration script to determine the threshold values no matetr the surface
+
+float rn;
+float gn;
+float bn;
+int r;
+int b;
+int g;
+float sum;
+
 void color_loop() {
-  // digitalWrite(yellow_on, LOW);
-  // digitalWrite(red_on, LOW);
-  // digitalWrite(blue_on, LOW);
-  // delay(2000);
+  digitalWrite(green_on, LOW);
+  digitalWrite(red_on, LOW);
+  digitalWrite(blue_on, LOW);
   // int ambient = read_avg(color_intensity_in);
+  // Serial.print("Ambient: " + ambient);
 
-  // yellow
-  digitalWrite(yellow_on, HIGH);
-  delay(2000);
-  int y = read_avg(color_intensity_in);
-  digitalWrite(yellow_on, LOW);
+  // green
+  digitalWrite(green_on, HIGH);
+  g = read_avg(color_intensity_in);
+  digitalWrite(green_on, LOW);
 
-  // yed
+  // red
   digitalWrite(red_on, HIGH);
-  delay(2000);
-  int r = read_avg(color_intensity_in);
+  r = read_avg(color_intensity_in);
   digitalWrite(red_on, LOW);
 
   // // blue
   digitalWrite(blue_on, HIGH);
-  delay(2000);
-  int b = read_avg(color_intensity_in);
+  b = read_avg(color_intensity_in);
   digitalWrite(blue_on, LOW);
 
   // normaliae
-  float sum = r + y + b + 1e-6; // avoid /0
-  float rn = (float)r / sum;
-  float yn = (float)y / sum;
-  float bn = (float)b / sum;
+  // sum = r + g + b + 1e-6; // avoid /0
+  // rn = (float)r / sum;
+  // gn = (float)g / sum;
+  // bn = (float)b / sum;
 
-  Serial.print("Raw: R=");
-  Serial.println(rn*100);
-  Serial.print("Raw: B=");
-  Serial.println(bn*100);
-  Serial.print("Raw: Y=");
-  Serial.println(yn*100);
+  // Serial.print("Raw: R=");
+  // Serial.println(r);
+  // Serial.print("Raw: B=");
+  // Serial.println(b);
+  // Serial.print("Raw: G=");
+  // Serial.println(g);
 
+  color_sense();
+  // Serial.print("Raw: R=");
+  // Serial.println(rn);
+  // Serial.print("Raw: B=");
+  // Serial.println(bn);
+  // Serial.print("Raw: G=");
+  // Serial.println(gn);
+}
+
+void color_sense(){
+  if((r > 10)){
+    Serial.print("yellow");
+  }else if(b > 4){
+    Serial.print("blue");
+  }else if((r > 2) and (g < 4)){
+    Serial.print("red");
+  }else{
+    Serial.print("black");
+  }
 }
