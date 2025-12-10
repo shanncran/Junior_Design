@@ -1,30 +1,33 @@
-#include <motor.h>
-#include <sensor.h>
-#include <distance.h>
-#include <color.h>
-
-unsigned long previousMillis = 0;
-const long interval = 1000; 
-int motor = 0;
+#include <lane_following.h>
 
 void setup() {
   motor_init();      // [`motor_init`](src/motor.cpp)
-  // sensor_init();     // [`sensor_init`](src/sensor.cpp)
+  sensor_init();     // [`sensor_init`](src/sensor.cpp)
 }
 
 void loop(){
-  unsigned long currentMillis = millis();
+  // lane_following();
+  // driveForward(10);
 
-  if (currentMillis - previousMillis >= interval) {
-    previousMillis = currentMillis;
-    if (motor == 0){
-      motor = 1;
-      driveForward(150);
-    } else {
-      motor = 0;
-      stopMotors();
-    }
-  }
+  Serial.print("L: ");
+  Serial.print(analogRead(enable_L));
+  Serial.print("  R: ");
+  Serial.println(analogRead(enable_R));
+
+  leftWheelForward();
+  rightWheelForward();
+  analogWrite(11, 10);   // left motor PWM
+  analogWrite(6, 10);    // right motor PWM
+  delay(2000);
+
+  analogWrite(11, 100);
+  analogWrite(6, 100);
+  delay(2000);
+
+  analogWrite(11, 200);
+  analogWrite(6, 200);
+  delay(2000);
+
 }
 
 
