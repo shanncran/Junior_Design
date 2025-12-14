@@ -39,14 +39,14 @@ void rightWheelBackward() {
 // instead of having just turn where u have to specify both speeds, make turnLeft and turnRight functions
 void turnLeft(int speed) {
     leftWheelBackward();
-    analogWrite(enable_L, speed);
+    analogWrite(enable_L, speed - -5);
     rightWheelForward();
     analogWrite(enable_R, speed);
 }
 
 void turnRight(int speed) {
     leftWheelForward();
-    analogWrite(enable_L, speed);
+    analogWrite(enable_L, speed - -5);
     rightWheelBackward();
     analogWrite(enable_R, speed);
 }
@@ -62,14 +62,14 @@ void stopMotors() {
 
 void driveForward(int speed) {
     leftWheelForward();
-    analogWrite(enable_L, speed);
+    analogWrite(enable_L, speed - -5);
     rightWheelForward();
     analogWrite(enable_R, speed);
 }
 
 void driveBackward(int speed) {
     leftWheelBackward();
-    analogWrite(enable_L, speed);
+    analogWrite(enable_L, speed - -5);
     rightWheelBackward();
     analogWrite(enable_R, speed);
 }
