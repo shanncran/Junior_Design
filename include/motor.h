@@ -11,7 +11,7 @@ const int fmotor_R = 13;
 const int bmotor_R = 12;
 
 // define PWM pin for H-Bridge enables
-const int enable_L = 11; // something i wring here
+const int enable_L = 10; // something i wring here
 const int enable_R = 6;
 
 void driveForward(int speed);
