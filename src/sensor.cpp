@@ -52,16 +52,16 @@ Color color_loop() {
 
 Color color_sense(int r, int g, int b) {
     if (r > 10) {
-        Serial.println("yellow");
+        // Serial.println("yellow");
         return YELLOW;
     } else if (b > 4) {
-        Serial.println("blue");
+        // Serial.println("blue");
         return BLUE;
     } else if (r > 2 && g < 4) {
-        Serial.println("red");
+        // Serial.println("red");
         return RED;
     } else {
-        Serial.println("black");
+        // Serial.println("black");
         return BLACK;
     }
 }
