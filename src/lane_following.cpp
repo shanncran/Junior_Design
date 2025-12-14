@@ -8,7 +8,7 @@
 unsigned long previousMillis = 0;
 unsigned long currentMillis = 0;
 unsigned long previousTurnMillis = 0;
-int turn_time = 100;  
+int turn_time = 300;  
 
 LaneSearchStep state = STEP_LEFT1;
 
@@ -18,7 +18,8 @@ void lane_following() {
     
     switch(state){
         case STEP_LEFT1:
-            turnLeft(50);
+            // Serial.print(state);
+            turnLeft(65);
             if (currentMillis - previousTurnMillis >= turn_time) {
                 previousTurnMillis = currentMillis;
                 stopMotors();
@@ -32,7 +33,7 @@ void lane_following() {
             break;
 
         case STEP_LEFT2:
-            turnLeft(50);
+            turnLeft(65);
             if (currentMillis - previousTurnMillis >= turn_time) {
                 previousTurnMillis = currentMillis;
                 stopMotors();
@@ -47,8 +48,8 @@ void lane_following() {
             break;       
 
         case STEP_RIGHT1:
-            turnRight(50);
-            if (currentMillis - previousTurnMillis >= 3 * turn_time) {
+            turnRight(65);
+            if (currentMillis - previousTurnMillis >= 2.2 * turn_time) {
                 previousTurnMillis = currentMillis;
                 stopMotors();
                 Color d = color_loop();
@@ -63,7 +64,7 @@ void lane_following() {
 
         case STEP_RIGHT2:
 
-            turnRight(50);
+            turnRight(65);
             if (currentMillis - previousTurnMillis >= turn_time) {
                 previousTurnMillis = currentMillis;
                 stopMotors();
@@ -77,7 +78,7 @@ void lane_following() {
             
             break;
         case STEP_RESET:
-            turnLeft(50);
+            turnLeft(65);
             if (currentMillis - previousTurnMillis >= 2* turn_time) {
                 previousTurnMillis = currentMillis;
                 stopMotors();
@@ -86,7 +87,7 @@ void lane_following() {
             break;
 
         case STEP_BACKWARD:
-            driveBackward(50);
+            driveBackward(65);
             // MAYBE CHNAGE TIME HERE TEEHEE
             if (currentMillis - previousTurnMillis >= turn_time) {
                 previousTurnMillis = currentMillis;
@@ -102,8 +103,9 @@ void lane_following() {
             break;
 
         case STEP_FOUND:
+            // Serial.print(state);
 
-            driveForward(50);
+            driveForward(65);
             Color d = color_loop();
             if (d == BLACK) {
                 stopMotors();
