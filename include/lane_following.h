@@ -11,8 +11,11 @@ enum LaneSearchStep {
     STEP_RIGHT2,
     STEP_RESET,
     STEP_BACKWARD,
-    STEP_FOUND
+    STEP_FOUND,
+    WALL
 };
+
+
 
 
 void lane_following();

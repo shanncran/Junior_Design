@@ -4,6 +4,11 @@
 // calibration script to determine the threshold values no matetr the surface
 int r, g, b;
 
+int redR, redG, redB;
+int yellowR, yellowG, yellowB;
+int blueR, blueG, blueB;
+int blackR, blackG, blackB;
+
 // averaging function for multiple analog reads
 int read_avg(int intensity_in){
   long sum = 0;
@@ -16,9 +21,14 @@ int read_avg(int intensity_in){
 
 //initalize both the distance and color sensors
 int sensor_init(){
-  Serial.begin(9600); // debugging for reading right now
-  Serial.println("Serial Monitor Ready!");
+  // Serial.begin(9600); // debugging for reading right now
+  // Serial.println("Serial Monitor Ready!");
 
+  //calibration setup
+  pinMode(calibration_button, INPUT_PULLUP);
+  pinMode(calibration_LED, OUTPUT);
+  
+  
   pinMode(infrared, OUTPUT); // turn on inraredled
 
   // tuen on all the colors
@@ -50,30 +60,74 @@ Color color_loop() {
   return color_sense(r, g, b);
 }
 
+//OLD COLOR SENSE
+// Color color_sense(int r, int g, int b) {
+//   Serial.print("r: ");
+//   Serial.println(r);
+//   Serial.print("g: ");
+//   Serial.println(g);
+//   Serial.print("b: ");
+//   Serial.println(b);
+//     int sum = r + g + b;
+//     if (r > 15) {
+//         Serial.println("yellow");
+//         return YELLOW;
+//     } else if (b > 5) {
+//         Serial.println("blue");
+//         return BLUE;
+//     } else if (sum >= 8) { //g needs to be slight higher (ORIGINALY r>2, g<4)
+//         Serial.println("red");
+//         return RED;
+//     } else {
+//         Serial.println("black");
+//         return BLACK;
+//     }
+// }
+
 Color color_sense(int r, int g, int b) {
-    if (r > 10) {
-        // Serial.println("yellow");
-        return YELLOW;
-    } else if (b > 4) {
-        // Serial.println("blue");
-        return BLUE;
-    } else if (r > 2 && g < 4) {
-        // Serial.println("red");
-        return RED;
-    } else {
-        // Serial.println("black");
-        return BLACK;
+  // Serial.print("r: "); Serial.println(r);
+  // Serial.print("g: "); Serial.println(g);
+  // Serial.print("b: "); Serial.println(b);
+
+  // squared distance helper (no sqrt needed)
+  auto dist2 = [](int r1, int g1, int b1, int r2, int g2, int b2) -> long {
+    long dr = r1 - r2;
+    long dg = g1 - g2;
+    long db = b1 - b2;
+    return dr*dr + dg*dg + db*db;
+  };
+
+  long dRed    = dist2(r, g, b, redR,    redG,    redB);
+  long dYellow = dist2(r, g, b, yellowR, yellowG, yellowB);
+  long dBlue   = dist2(r, g, b, blueR,   blueG,   blueB);
+  long dBlack  = dist2(r, g, b, blackR,  blackG,  blackB);
+
+  long best = dRed;
+  Color bestColor = RED;
+
+  if (dYellow < best) { best = dYellow; bestColor = YELLOW; //Serial.println("Yellow"); 
     }
+  if (dBlue   < best) { best = dBlue;   bestColor = BLUE; //Serial.println("BLUE");  
+    }
+  if (dBlack  < best) { best = dBlack;  bestColor = BLACK; //Serial.println("BLACK");  
+    }
+
+  // optional debug
+  // Serial.print("dRed=");    Serial.println(dRed);
+  // Serial.print("dYellow="); Serial.println(dYellow);
+  // Serial.print("dBlue=");   Serial.println(dBlue);
+  // Serial.print("dBlack=");  Serial.println(dBlack);
+  // Serial.print("Chosen color: "); Serial.println(bestColor);
+
+  return bestColor;
 }
 
-void dis_loop() {
+int dis_loop() {
   
   digitalWrite(infrared, LOW);
-  delay(400);
   int ambient = read_avg(dist_intensity_in);
   digitalWrite(infrared, HIGH);
-  delay(400);
   int infrared_read = read_avg(dist_intensity_in);
-  Serial.println(infrared_read);
+  return infrared_read;
 
 }

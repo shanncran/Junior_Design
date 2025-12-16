@@ -7,7 +7,7 @@ const int fmotor_L = 8;
 const int bmotor_L = 7;
 
 // define variables for motor 2 (right)
-const int fmotor_R = 13;
+const int fmotor_R = 11;
 const int bmotor_R = 12;
 
 // define PWM pin for H-Bridge enables
