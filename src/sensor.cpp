@@ -8,6 +8,7 @@ int redR, redG, redB;
 int yellowR, yellowG, yellowB;
 int blueR, blueG, blueB;
 int blackR, blackG, blackB;
+int wall_lim;
 
 // averaging function for multiple analog reads
 int read_avg(int intensity_in){
@@ -102,11 +103,20 @@ Color color_sense(int r, int g, int b) {
   long dBlue   = dist2(r, g, b, blueR,   blueG,   blueB);
   long dBlack  = dist2(r, g, b, blackR,  blackG,  blackB);
 
+  // int yellowThreshold = yellowR - 14;
+  // if (r > yellowThreshold) {
+  //   return YELLOW;
+  // }
+  // int blueThreshold = blueB - 2 ;
+  // if (b > blueThreshold) {
+  //   return BLUE;
+  // }
+
   long best = dRed;
   Color bestColor = RED;
 
   if (dYellow < best) { best = dYellow; bestColor = YELLOW; //Serial.println("Yellow"); 
-    }
+     }
   if (dBlue   < best) { best = dBlue;   bestColor = BLUE; //Serial.println("BLUE");  
     }
   if (dBlack  < best) { best = dBlack;  bestColor = BLACK; //Serial.println("BLACK");  
@@ -128,6 +138,7 @@ int dis_loop() {
   int ambient = read_avg(dist_intensity_in);
   digitalWrite(infrared, HIGH);
   int infrared_read = read_avg(dist_intensity_in);
+  //Serial.println(infrared_read);
   return infrared_read;
 
 }

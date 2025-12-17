@@ -1,5 +1,7 @@
 #include <lane_following.h>
 #include <calibration.h>
+#include <solo_demo.h>
+#include <solo_demo2.h>
 
 void setup() {
   motor_init();      // [`motor_init`](src/motor.cpp)
@@ -8,6 +10,9 @@ void setup() {
 }
 
 void loop(){
+
+  //dis_loop();
+
   bool calibration_done = false;
   while (not calibration_done) {
     if (digitalRead(calibration_button) == LOW) { //button pressed
@@ -16,8 +21,10 @@ void loop(){
     } 
   }
 
-  while (1) {
-      lane_following();    
-  }
+  demo2();
+
+  // while (1) {
+  //     lane_following();    
+  // }
   //dis_loop();
 }

@@ -3,8 +3,8 @@
 #include <Arduino.h>
 
 // define variables for motor 1 (left)
-const int fmotor_L = 8;
-const int bmotor_L = 7;
+const int fmotor_L = 7;
+const int bmotor_L = 8;
 
 // define variables for motor 2 (right)
 const int fmotor_R = 11;
@@ -14,7 +14,10 @@ const int bmotor_R = 12;
 const int enable_L = 10; // something i wring here
 const int enable_R = 6;
 
+const int LEFT_SHIFT = 10;
+
 void driveForward(int speed);
+void slightLeft(int speed);
 void driveBackward(int speed);
 void leftWheelForward();
 void leftWheelBackward();

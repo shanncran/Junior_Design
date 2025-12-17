@@ -23,6 +23,7 @@ extern int redR, redG, redB;
 extern int yellowR, yellowG, yellowB;
 extern int blueR, blueG, blueB;
 extern int blackR, blackG, blackB;
+extern int wall_lim;
 
 struct RGBvals {
     int R;

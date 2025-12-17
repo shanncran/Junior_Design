@@ -62,14 +62,14 @@ void stopMotors() {
 
 void driveForward(int speed) {
     leftWheelForward();
-    analogWrite(enable_L, speed - -5);
+    analogWrite(enable_L, speed);
     rightWheelForward();
     analogWrite(enable_R, speed);
 }
 
 void driveBackward(int speed) {
     leftWheelBackward();
-    analogWrite(enable_L, speed - -5);
+    analogWrite(enable_L, speed);
     rightWheelBackward();
     analogWrite(enable_R, speed);
 }
@@ -86,4 +86,10 @@ void drive(int speed) {
     }
 }
 
+void slightLeft(int speed){
+    leftWheelForward();
+    analogWrite(enable_L, speed);
+    rightWheelForward();
+    analogWrite(enable_R, speed + LEFT_SHIFT);
+}
 

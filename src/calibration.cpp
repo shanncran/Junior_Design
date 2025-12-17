@@ -12,7 +12,7 @@ void calibrateColor() {
     digitalWrite(calibration_LED, HIGH);
     delay(200);                       // brief flash
     digitalWrite(calibration_LED, LOW);
-    delay(1500);
+    delay(3000);
 
     //red
     RGBvals curr = averageColor();
@@ -23,7 +23,7 @@ void calibrateColor() {
     digitalWrite(calibration_LED, HIGH);
     delay(200);                       // brief flash
     digitalWrite(calibration_LED, LOW);
-    delay(1500);
+    delay(3000);
 
     //yellow
     curr = averageColor();
@@ -34,7 +34,7 @@ void calibrateColor() {
     digitalWrite(calibration_LED, HIGH);
     delay(200);                       // brief flash
     digitalWrite(calibration_LED, LOW);
-    delay(1500);
+    delay(3000);
 
     //blue
     curr = averageColor();
@@ -45,7 +45,7 @@ void calibrateColor() {
     digitalWrite(calibration_LED, HIGH);
     delay(200);                       // brief flash
     digitalWrite(calibration_LED, LOW);
-    delay(1500);
+    delay(3000);
 
     //black
     curr = averageColor();
@@ -56,7 +56,19 @@ void calibrateColor() {
     digitalWrite(calibration_LED, HIGH);
     delay(200);                       // brief flash
     digitalWrite(calibration_LED, LOW);
-    delay(1500);
+    delay(3000);
+
+    // //distance
+    // int dis = 0;
+    // for (int i = 0; i++; i < 20) {
+    //     dis += dis_loop();
+    // }
+    // wall_lim = dis/20;
+
+    // digitalWrite(calibration_LED, HIGH);
+    // delay(200);                       // brief flash
+    // digitalWrite(calibration_LED, LOW);
+    // delay(1500);
 
 }
 

@@ -15,6 +15,8 @@ enum LaneSearchStep {
     WALL
 };
 
+extern int SPEED;
+
 
 
 
