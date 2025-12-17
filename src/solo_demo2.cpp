@@ -13,7 +13,7 @@ void demo2() {
     bool wall = false;
     while (!wall) {
         driveForward(SPEED);
-        if(dis_loop() < 1010) {
+        if(dis_loop() < 970) {
             wall = true;
         }
     }
@@ -68,7 +68,7 @@ void demo2() {
     while (!wall) { //look for wall
         turnLeft(SPEED);
         lane_following();
-        if(dis_loop() < 1010) {
+        if(dis_loop() < 980) {
             wall = true;
         }
     }
@@ -86,7 +86,7 @@ void demo2() {
     
     turnLeft(SPEED);
     prevMillis2 = millis();
-    while (not (millis() - prevMillis2 >= 1300)) {} //turn left
+    while (not (millis() - prevMillis2 >= 1400)) {} //turn left
     stopMotors();
 
     while(not (color_loop() == YELLOW)) {
@@ -117,7 +117,7 @@ void demo2() {
     digitalWrite(calibration_LED, HIGH);
     while (!wall) { //look for wall
         lane_following();
-        if(dis_loop() < 1010) {
+        if(dis_loop() < 980) {
             wall = true;
         }
     }
@@ -141,7 +141,7 @@ void demo2() {
 
     while (!wall) {
         driveForward(SPEED);
-        if(dis_loop() < 990) {
+        if(dis_loop() < 980) {
             wall = true;
         }
     }
