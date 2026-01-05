@@ -4,6 +4,19 @@
 //unsigned long currentMillis = 0;
 unsigned long prevMillis2 = 0;
 
+int WALL_DIS_S2 = 970;
+int FIRST_TURN_S2 = 1400;
+int FORWARDS_AFTER_BLUE_S2 = 1500;
+int TURN_AFTER_BLUE_S2 = 1800;
+int BLUE_DIS_SENSOR_OFF_S2 = 10000;
+int BACKWARDS_S2 = 500;
+int TURN_TO_YELLOW_S2 = 1400;
+int FORWARDS_AFTER_YELLOW_S2 = 700;
+int TURN_AFTER_YELLOW_S2 = 1700;
+int YELLOW_DIS_SENSOR_OFF_S2 = 5000;
+int BACKWARDS2_S2 = 0;
+int TURN_TO_END_S2 = 1950;
+
 void demo2() {
     
     //STAGE 1: Towards wall
@@ -13,7 +26,7 @@ void demo2() {
     bool wall = false;
     while (!wall) {
         driveForward(SPEED);
-        if(dis_loop() < 970) {
+        if(dis_loop() < WALL_DIS_S2) {
             wall = true;
         }
     }
@@ -23,7 +36,7 @@ void demo2() {
 
     prevMillis2 = millis();
     turnRight(SPEED);
-    while (not (millis() - prevMillis2 >= 1400)) {} //FIRST TURN
+    while (not (millis() - prevMillis2 >= FIRST_TURN_S2)) {} //FIRST TURN
     prevMillis2 = millis();    
     stopMotors();
     
@@ -42,25 +55,23 @@ void demo2() {
     
     digitalWrite(calibration_LED, HIGH);
     prevMillis2 = millis(); 
-    while (not (millis() - prevMillis2 >= 1500)) {} //drive forward amount once hit blue
+    while (not (millis() - prevMillis2 >= FORWARDS_AFTER_BLUE_S2)) {} //drive forward amount once hit blue
     stopMotors();
     
     digitalWrite(calibration_LED, LOW);
     prevMillis2 = millis();
     turnLeft(SPEED);
-    while (not (millis() - prevMillis2 >= 1800)) {} //turn amount once hit blue
+    while (not (millis() - prevMillis2 >= TURN_AFTER_BLUE_S2)) {} //turn amount once hit blue
 
     stopMotors();
     digitalWrite(calibration_LED, HIGH);
-    // delay(2000);
 
     //STAGE 3: BLUE LANE FOLLOWING
     
     SPEED = 50;
 
     prevMillis2 = millis();
-    while (not (millis() - prevMillis2 >= 10000)) { //needs to not sense wall while getting around this turn
-        //turnLeft(SPEED);
+    while (not (millis() - prevMillis2 >= BLUE_DIS_SENSOR_OFF_S2)) { //needs to not sense wall while getting around this turn
         lane_following();
     }
 
@@ -68,7 +79,7 @@ void demo2() {
     while (!wall) { //look for wall
         turnLeft(SPEED);
         lane_following();
-        if(dis_loop() < 980) {
+        if(dis_loop() < WALL_DIS_S2) {
             wall = true;
         }
     }
@@ -77,7 +88,7 @@ void demo2() {
 
     driveBackward(SPEED);
     prevMillis2 = millis();
-    while (not (millis() - prevMillis2 >= 500)) {}
+    while (not (millis() - prevMillis2 >= BACKWARDS_S2)) {}
 
     SPEED = 50;
 
@@ -86,7 +97,7 @@ void demo2() {
     
     turnLeft(SPEED);
     prevMillis2 = millis();
-    while (not (millis() - prevMillis2 >= 1400)) {} //turn left
+    while (not (millis() - prevMillis2 >= TURN_TO_YELLOW_S2)) {} //turn left
     stopMotors();
 
     while(not (color_loop() == YELLOW)) {
@@ -95,14 +106,13 @@ void demo2() {
     }
 
     prevMillis2 = millis(); 
-    while (not (millis() - prevMillis2 >= 700)) {} //drive forward amount once hit yellow
+    while (not (millis() - prevMillis2 >= FORWARDS_AFTER_YELLOW_S2)) {} //drive forward amount once hit yellow
     stopMotors();
     digitalWrite(calibration_LED, HIGH);
 
     prevMillis2 = millis();
     turnLeft(SPEED);
-    while (not (millis() - prevMillis2 >= 1700)) {} //turn amount once hit yellow 
-    //stopMotors();
+    while (not (millis() - prevMillis2 >= TURN_AFTER_YELLOW_S2)) {} //turn amount once hit yellow 
     digitalWrite(calibration_LED, LOW);
 
     //STAGE 5: YELLOW LANE FOLLOWING
@@ -110,47 +120,39 @@ void demo2() {
     SPEED = 50;
     
     prevMillis2 = millis();
-    while (not (millis() - prevMillis2 >= 5000)) { //beginning of yellow lane
+    while (not (millis() - prevMillis2 >= YELLOW_DIS_SENSOR_OFF_S2)) { //beginning of yellow lane
         lane_following();
     }
     
     digitalWrite(calibration_LED, HIGH);
     while (!wall) { //look for wall
         lane_following();
-        if(dis_loop() < 980) {
+        if(dis_loop() < WALL_DIS_S2) {
             wall = true;
         }
     }
     wall = false;
     digitalWrite(calibration_LED, LOW);
 
-    // prevMillis2 = millis();
-    // driveBackward(SPEED);
-    // while (not (millis() - prevMillis2 >= 600)) {} //backwards
-    // stopMotors();
+    prevMillis2 = millis();
+    driveBackward(SPEED);
+    while (not (millis() - prevMillis2 >= BACKWARDS2_S2)) {} //backwards
+    stopMotors();
     
     prevMillis2 = millis();
     turnLeft(SPEED);
-    while (not (millis() - prevMillis2 >= 1950)) {} //turn left
+    while (not (millis() - prevMillis2 >= TURN_TO_END_S2)) {} //turn left
     stopMotors();
-
-    // prevMillis2 = millis();
-    // driveForward(SPEED);
-    // while (not (millis() - prevMillis2 >= 2000)) {} //backwards
-    // stopMotors();
 
     while (!wall) {
         driveForward(SPEED);
-        if(dis_loop() < 980) {
+        if(dis_loop() < WALL_DIS_S2) {
             wall = true;
         }
     }
     wall = false;
     digitalWrite(calibration_LED, HIGH);
 
-
-    //digitalWrite(calibration_LED, LOW);
-    // wall = false;
     stopMotors();
     delay(2000);
 

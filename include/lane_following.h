@@ -17,9 +17,6 @@ enum LaneSearchStep {
 
 extern int SPEED;
 
-
-
-
 void lane_following();
 
 #endif

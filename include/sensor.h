@@ -36,5 +36,6 @@ Color color_sense(int r, int b, int g);
 int read_avg(int intensity_in); // read average function
 int sensor_init();
 int dis_loop();
+void flash_LED();
 
 #endif

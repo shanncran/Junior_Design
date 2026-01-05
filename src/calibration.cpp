@@ -4,6 +4,8 @@ int cycles = 20;
 
 //calibrates colors in Red, yellow, blue, black order
 void calibrateColor() {
+    driveForward(SPEED);
+    
     redR = 0; redG = 0; redB = 0;
     yellowR = 0; yellowG = 0; yellowB = 0;
     blueR = 0; blueG = 0; blueB = 0;
@@ -53,22 +55,12 @@ void calibrateColor() {
     blackG = curr.G;
     blackB = curr.G;
 
+    stopMotors();
+
     digitalWrite(calibration_LED, HIGH);
     delay(200);                       // brief flash
     digitalWrite(calibration_LED, LOW);
     delay(3000);
-
-    // //distance
-    // int dis = 0;
-    // for (int i = 0; i++; i < 20) {
-    //     dis += dis_loop();
-    // }
-    // wall_lim = dis/20;
-
-    // digitalWrite(calibration_LED, HIGH);
-    // delay(200);                       // brief flash
-    // digitalWrite(calibration_LED, LOW);
-    // delay(1500);
 
 }
 

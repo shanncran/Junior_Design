@@ -64,7 +64,7 @@ void driveForward(int speed) {
     leftWheelForward();
     analogWrite(enable_L, speed);
     rightWheelForward();
-    analogWrite(enable_R, speed);
+    analogWrite(enable_R, speed + 5);
 }
 
 void driveBackward(int speed) {

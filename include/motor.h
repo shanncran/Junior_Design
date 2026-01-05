@@ -14,7 +14,7 @@ const int bmotor_R = 12;
 const int enable_L = 10; // something i wring here
 const int enable_R = 6;
 
-const int LEFT_SHIFT = 10;
+const int LEFT_SHIFT = 10; //used to make forwards actually straight
 
 void driveForward(int speed);
 void slightLeft(int speed);
